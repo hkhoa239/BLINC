@@ -1,0 +1,6 @@
+# Dataset (download separately; see README.md)
+data/
+!data/README.md
+
+# Vendored third-party trees
+dependencies/

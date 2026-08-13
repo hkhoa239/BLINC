@@ -1,0 +1,5 @@
+ckpt /home/minh/workspace/philo/social_nav/outputs/agent_wm/ckpt-best.pt
+speed r=0.9965
+agility r=0.7112
+force r=0.8152
+noise r=0.7284
