@@ -13,76 +13,19 @@ Inputs are kinematics only (no forces, no GT BLINC factors). Twin `_noint` episo
 ## 1. Clone
 
 ```bash
-git clone <this-repo>
-cd social_nav
+git clone https://github.com/hkhoa239/BLINC.git
+cd BLINC
 ```
 
 ---
 
 ## 2. Download data
 
-Dataset (scenario folders + `README.md` + `viz/`):
+Download the dataset from Google Drive:
 
 **https://drive.google.com/drive/folders/1FnA6RboVIrzWkzywSBDGgMeS7--C5Bxk**
 
-Put the contents under `data/` so each scenario looks like `data/<folder>/raw/*_inputs.npz`.
-
-### Option A — Drive UI
-
-1. Open the folder link above.
-2. Download the whole folder (zip).
-3. Unzip so the layout matches:
-
-```text
-data/
-  README.md
-  viz/
-  headon/raw/
-  crossing/raw/
-  overtaking/raw/
-  converging/raw/
-  headon_hh/raw/
-  ...
-  converging_rand_hh_react/raw/
-```
-
-If the zip unwraps as `data/data/headon/...`, flatten one level:
-
-```bash
-mv data/data/* data/ && rmdir data/data
-```
-
-### Option B — `gdown`
-
-```bash
-pip install gdown
-mkdir -p data
-gdown --folder --remaining-ok \
-  "https://drive.google.com/drive/folders/1FnA6RboVIrzWkzywSBDGgMeS7--C5Bxk" \
-  -O data
-```
-
-Large Drive folders sometimes hit quota / incomplete downloads. If that happens, use Option A.
-
-### Check the layout
-
-Training only needs `*_inputs.npz` + `*_targets.npz` beside each episode:
-
-```bash
-ls data/headon/raw/*_inputs.npz | head
-test -f data/headon/raw/blinc_twin20_head_on_visible_0000_int_ep0000_targets.npz && echo ok
-```
-
-Expected scenario folders (16):
-
-| Geometry | variants |
-|---|---|
-| `headon` | `_hh`, `_hh_react`, `_rand_hh_react` |
-| `crossing` | `_hh`, `_hh_react`, `_rand_hh_react` |
-| `overtaking` | `_hh`, `_hh_react`, `_rand_hh_react` |
-| `converging` | `_hh`, `_hh_react`, `_rand_hh_react` |
-
-Episode format, features, and split rules: [`data/README.md`](data/README.md).
+Place the downloaded folders under `data/` so episodes look like `data/<folder>/raw/*_inputs.npz` (and matching `*_targets.npz`). Episode format: [`data/README.md`](data/README.md).
 
 ---
 
